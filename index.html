@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lakshmi Bakes | Freshly Baked Happiness</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="LOGO - LB.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #D4A574; /* Warm brown */
+            --secondary-color: #8B4513; /* Rich saddle brown */
+            --accent-color: #A0522D; /* Sienna accent */
+            --cream-color: #FFF8E7; /* Cream background */
+            --light-cream: #FDF6E9; /* Light cream */
+            --dark-color: #5D4037; /* Dark brown */
+            --text-color: #5C3D2E; /* Brown text */
+            --border-radius: 10px;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        body {
+            color: var(--text-color);
+            background-color: var(--cream-color);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #ffffff;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        
+        .logo-img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary-color);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary-color);
+        }
+        
+        /* Cart Popup */
+        .cart-popup {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: right 0.3s ease;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-popup.active {
+            right: 0;
+        }
+        
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .cart-overlay.active {
+            display: block;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .cart-header h2 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--accent-color);
+        }
+        
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-image {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin-top: 8px;
+        }
+        
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: var(--light-cream);
+            border: 1px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        .quantity {
+            margin: 0 10px;
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 15px;
+        }
+        
+        .cart-total {
+            padding: 20px 0;
+            border-top: 2px solid var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        .cart-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .cart-btn {
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .checkout-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .checkout-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .continue-shopping {
+            background-color: var(--light-cream);
+            color: var(--secondary-color);
+            border: 1px solid var(--primary-color);
+        }
+        
+        .continue-shopping:hover {
+            background-color: #f0e6d0;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .empty-cart i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 248, 231, 0.9), rgba(255, 248, 231, 0.9)), url('https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .hero .tagline {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--secondary-color);
+        }
+        
+        .cta-button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Featured Items Section */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+        
+        .featured-items {
+            padding: 40px 0;
+            background-color: var(--light-cream);
+        }
+        
+        .items-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .item-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .item-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .item-image {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary-color);
+        }
+        
+        .item-details {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .item-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .item-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        
+        .add-to-cart-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: auto;
+        }
+        
+        .add-to-cart-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* Why Choose Us Section */
+        .why-us {
+            padding: 60px 0;
+            background-color: white;
+        }
+        
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: var(--border-radius);
+            background-color: var(--light-cream);
+            transition: all 0.3s;
+            border: 1px solid rgba(212, 165, 116, 0.2);
+        }
+        
+        .feature:hover {
+            background-color: white;
+            box-shadow: var(--shadow);
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .feature h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .feature p {
+            color: var(--text-color);
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--light-cream);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            color: var(--light-cream);
+        }
+        
+        .footer-logo i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+        
+        .footer-about p {
+            margin-bottom: 20px;
+            color: rgba(255, 248, 231, 0.9);
+        }
+        
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: var(--light-cream);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            color: rgba(255, 248, 231, 0.9);
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(212, 165, 116, 0.2);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: var(--light-cream);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 165, 116, 0.3);
+            font-size: 0.9rem;
+            color: rgba(255, 248, 231, 0.7);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .cart-popup {
+                width: 350px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px 0;
+            }
+            
+            .logo {
+                margin-bottom: 0;
+                font-size: 1.8rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+                z-index: 99;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+            }
+            
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .cart-icon {
+                margin-left: auto;
+                margin-right: 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero .tagline {
+                font-size: 1.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .cart-popup {
+                width: 100%;
+                right: -100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero .tagline {
+                font-size: 1.3rem;
+            }
+            
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .item-card {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .logo {
+                order: 1;
+                flex: 1;
+            }
+            
+            .mobile-menu-btn {
+                order: 2;
+            }
+            
+            .cart-icon {
+                order: 3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="LOGO.png" alt="Lakshmi Bakes Logo" class="logo-img">
+            </div>
+            
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li class="cart-icon">
+                        <a href="javascript:void(0)" id="cart-toggle">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Cart Popup -->
+    <div class="cart-popup" id="cart-popup">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+
+        
+        <div class="cart-total" style="display: none;">
+            <span>Total:</span>
+            <span id="cart-total-price">₹0</span>
+        </div>
+        
+        <div class="cart-actions" style="display: none;">
+            <button class="cart-btn checkout-btn">Proceed to Checkout</button>
+            <button class="cart-btn continue-shopping" id="continue-shopping">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Freshly Baked Happiness, Every Day</h1>
+            <p class="tagline">Cakes • Pastries • Breads • Snacks</p>
+            <p>Indulge in the finest baked goods made with love and the freshest ingredients</p>
+            <a href="menu.html" class="cta-button">
+                <i class="fas fa-shopping-cart"></i>  Order Fresh | Taste the Love
+            </a>
+        </div>
+    </section>
+
+    <!-- Featured Items Section -->
+    <section class="featured-items" id="menu">
+        <div class="container">
+            <h2 class="section-title">Featured Items</h2>
+            <p style="text-align: center; margin-bottom: 20px;">Our most loved baked delights, freshly made every day</p>
+            
+            <div class="items-container">
+                 <!-- Item 1 -->
+            <div class="item-card">
+                <img src="https://5.imimg.com/data5/SELLER/Default/2022/1/WT/PY/TY/49073197/vanilla-500x500.jpg" class="item-image">
+                <div class="item-details">
+                    <h3 class="item-name">Vanilla</h3>
+                    <p class="item-price">₹50</p>
+                    <button class="add-to-cart-btn"
+                        data-id="1"
+                        data-name="Vanilla"
+                        data-price="50"
+                        data-image="https://5.imimg.com/data5/SELLER/Default/2022/1/WT/PY/TY/49073197/vanilla-500x500.jpg">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="item-card">
+                <img src="https://www.sanjanafeasts.co.uk/wp-content/uploads/2021/08/Strawberry-Cheesecake-Falooda.jpg" class="item-image">
+                <div class="item-details">
+                    <h3 class="item-name">Strawberry</h3>
+                    <p class="item-price">₹50</p>
+                    <button class="add-to-cart-btn"
+                        data-id="2"
+                        data-name="Strawberry"
+                        data-price="50"
+                        data-image="https://www.sanjanafeasts.co.uk/wp-content/uploads/2021/08/Strawberry-Cheesecake-Falooda.jpg">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="item-card">
+                <img src="https://www.sharmispassions.com/wp-content/uploads/2020/12/35135989702_9ce5ac845b_o-475x375.jpg" class="item-image">
+                <div class="item-details">
+                    <h3 class="item-name">Butter Scotch</h3>
+                    <p class="item-price">₹50</p>
+                    <button class="add-to-cart-btn"
+                        data-id="3"
+                        data-name="Butter Scotch"
+                        data-price="50"
+                        data-image="https://www.sharmispassions.com/wp-content/uploads/2020/12/35135989702_9ce5ac845b_o-475x375.jpg">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="item-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZm_URys-mX9SGivCfsEWjBXvACZZ7saCmCw&s" class="item-image">
+                <div class="item-details">
+                    <h3 class="item-name">Mango</h3>
+                    <p class="item-price">₹60</p>
+                    <button class="add-to-cart-btn"
+                        data-id="4"
+                        data-name="Mango"
+                        data-price="60"
+                        data-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZm_URys-mX9SGivCfsEWjBXvACZZ7saCmCw&s">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="item-card">
+                <img src="https://www.cadburydessertscorner.com/hubfs/dc-website-2022/web-stories/eid-al-fitr-chocolate-falooda-ice-cream-fusion-a-decadent-treat-you-need-to-try/eid-al-fitr-chocolate-falooda-ice-cream-fusion-a-decadent-treat-you-need-to-try-feature.webp" class="item-image">
+                <div class="item-details">
+                    <h3 class="item-name">Chocolate</h3>
+                    <p class="item-price">₹50</p>
+                    <button class="add-to-cart-btn"
+                        data-id="5"
+                        data-name="Chocolate"
+                        data-price="50"
+                        data-image="https://www.cadburydessertscorner.com/hubfs/dc-website-2022/web-stories/eid-al-fitr-chocolate-falooda-ice-cream-fusion-a-decadent-treat-you-need-to-try/eid-al-fitr-chocolate-falooda-ice-cream-fusion-a-decadent-treat-you-need-to-try-feature.webp">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="item-card">
+                <img src="https://selfiefamily.com/wp-content/uploads/2022/06/Black-Currant-Falooda.jpg" class="item-image">
+                <div class="item-details">
+                    <h3 class="item-name">Black Currant</h3>
+                    <p class="item-price">₹60</p>
+                    <button class="add-to-cart-btn"
+                        data-id="6"
+                        data-name="Black Currant"
+                        data-price="60"
+                        data-image="https://selfiefamily.com/wp-content/uploads/2022/06/Black-Currant-Falooda.jpg">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Item 7 -->
+            <div class="item-card">
+                <img src="https://bakewithshivesh.com/wp-content/uploads/2023/05/IMG-0442-scaled.jpg" class="item-image">
+                <div class="item-details">
+                    <h3 class="item-name">Hot Brownie</h3>
+                    <p class="item-price">₹80</p>
+                    <button class="add-to-cart-btn"
+                        data-id="7"
+                        data-name="Hot Brownie"
+                        data-price="80"
+                        data-image="https://bakewithshivesh.com/wp-content/uploads/2023/05/IMG-0442-scaled.jpg">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+            <!-- Item 8 -->
+            <div class="item-card">
+                <img src="https://laurenslatest.com/wp-content/uploads/2023/09/DSC00346-min-scaled.jpg" class="item-image">
+                <div class="item-details">
+                    <h3 class="item-name">Hot Brownie with Ice Cream</h3>
+                    <p class="item-price">₹100</p>
+                    <button class="add-to-cart-btn"
+                        data-id="8"
+                        data-name="Hot Brownie with Ice Cream"
+                        data-price="100"
+                        data-image="https://laurenslatest.com/wp-content/uploads/2023/09/DSC00346-min-scaled.jpg">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-us" id="about">
+        <div class="container">
+            <h2 class="section-title">Why Lakshmi Bakes?</h2>
+            <p style="text-align: center; margin-bottom: 20px;">We've been bringing fresh baked happiness to families for over 15 years</p>
+            
+            <div class="features-container">
+                <!-- Feature 1 -->
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Fresh Ingredients</h3>
+                    <p>We use only the finest, freshest ingredients sourced from trusted suppliers to ensure quality in every bite.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-cookie"></i>
+                    </div>
+                    <h3>Daily Baked Items</h3>
+                    <p>Everything is baked fresh daily, never frozen or stored for long periods. Our ovens are always working!</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fa-solid fa-money-bill"></i>
+                    </div>
+                    <h3>Affordable Prices</h3>
+                    <p>We believe everyone should enjoy quality baked goods. Our prices are designed to be family-friendly.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Loved by Families</h3>
+                    <p>Generations of families have trusted us for their celebrations, snacks, and everyday baking needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-container">
+                <!-- About Column -->
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        
+                        <span>Lakshmi Bakes</span>
+                    </div>
+                    <p>Bringing freshly baked happiness to your doorstep since 2008. Our commitment to quality and taste has made us a beloved neighborhood bakery.</p>
+                </div>
+                
+                <!-- Quick Links Column -->
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Column -->
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Varadharaja Puram Main Rd, G.V. Residency, Uppilipalayam, Coimbatore, Tamil Nadu 641015</p>
+                    <p><i class="fas fa-phone-alt"></i> +91 80726 84825</p>
+                    <p><i class="fas fa-envelope"></i> info@lakshmibakes.com</p>
+                    <p><i class="fas fa-clock"></i> Open Daily: 7:00 AM - 9:00 PM</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 Lakshmi Bakes. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        let cart = [];
+        
+        // Elements
+        const cartCount = document.querySelector('.cart-count');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalElement = document.getElementById('cart-total-price');
+        const cartTotalSection = document.querySelector('.cart-total');
+        const cartActions = document.querySelector('.cart-actions');
+        
+        // Cart UI
+        const cartToggle = document.getElementById('cart-toggle');
+        const cartPopup = document.getElementById('cart-popup');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const closeCart = document.getElementById('close-cart');
+        const continueShopping = document.getElementById('continue-shopping');
+        
+        // Mobile Menu
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('nav ul');
+        
+
+        function initCart() {
+            const savedCart = localStorage.getItem('lakshmiBakesCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+            updateCartUI();
+        }
+        
+
+        function saveCart() {
+            localStorage.setItem('lakshmiBakesCart', JSON.stringify(cart));
+        }
+        
+
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+        }
+        
+
+        function addToCart(id, name, price, image) {
+    const item = cart.find(i => i.id === id);
+
+    if (item) {
+        item.quantity++;
+    } else {
+        cart.push({
+            id,
+            name,
+            price: parseInt(price),
+            image,
+            quantity: 1
+        });
+    }
+
+    saveCart();
+    updateCartUI();
+    // cart will NOT open automatically now
+}
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+            updateCartUI();
+        }
+        
+
+        function updateQuantity(id, qty) {
+            if (qty < 1) {
+                removeFromCart(id);
+                return;
+            }
+        
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.quantity = qty;
+                saveCart();
+                updateCartUI();
+            }
+        }
+        
+
+        function calculateTotal() {
+            return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+        }
+        
+        function updateCartUI() {
+            updateCartCount();
+            cartItemsContainer.innerHTML = '';
+        
+            // EMPTY CART
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p><strong>Your cart is empty</strong></p>
+                        <p>Add some delicious baked goods 🍰</p>
+                    </div>
+                `;
+                cartTotalSection.style.display = 'none';
+                cartActions.style.display = 'none';
+                return;
+            }
+        
+            // CART ITEMS
+            cart.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <img src="${item.image}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">₹${item.price * item.quantity}</div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+                            <span class="quantity">${item.quantity}</span>
+                            <button class="quantity-btn increase" data-id="${item.id}">+</button>
+                            <button class="remove-item" data-id="${item.id}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(div);
+            });
+        
+            cartTotalElement.textContent = `₹${calculateTotal()}`;
+            cartTotalSection.style.display = 'flex';
+            cartActions.style.display = 'flex';
+        
+            // Quantity buttons
+            document.querySelectorAll('.decrease').forEach(btn => {
+                btn.onclick = () => {
+                    const id = btn.dataset.id;
+                    const qty = parseInt(btn.nextElementSibling.textContent);
+                    updateQuantity(id, qty - 1);
+                };
+            });
+        
+            document.querySelectorAll('.increase').forEach(btn => {
+                btn.onclick = () => {
+                    const id = btn.dataset.id;
+                    const qty = parseInt(btn.previousElementSibling.textContent);
+                    updateQuantity(id, qty + 1);
+                };
+            });
+        
+            document.querySelectorAll('.remove-item').forEach(btn => {
+                btn.onclick = () => removeFromCart(btn.dataset.id);
+            });
+        }
+        
+
+        function openCart() {
+            cartPopup.classList.add('active');
+            cartOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeCartPopup() {
+            cartPopup.classList.remove('active');
+            cartOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+
+        cartToggle.addEventListener('click', openCart);
+        closeCart.addEventListener('click', closeCartPopup);
+        cartOverlay.addEventListener('click', closeCartPopup);
+        continueShopping.addEventListener('click', closeCartPopup);
+        
+        // Add-to-cart buttons
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', e => {
+                addToCart(
+                    btn.dataset.id,
+                    btn.dataset.name,
+                    btn.dataset.price,
+                    btn.dataset.image
+                );
+        
+                const text = btn.textContent;
+                btn.textContent = 'Added!';
+                setTimeout(() => btn.textContent = text, 800);
+            });
+        });
+        
+        // Mobile menu
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Init
+        document.addEventListener('DOMContentLoaded', initCart);
+        </script>
+          
+</body>
+</html>

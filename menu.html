@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Lakshmi Bakes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="LOGO - LB.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #D4A574; /* Warm brown */
+            --secondary-color: #8B4513; /* Rich saddle brown */
+            --accent-color: #A0522D; /* Sienna accent */
+            --cream-color: #FFF8E7; /* Cream background */
+            --light-cream: #FDF6E9; /* Light cream */
+            --dark-color: #5D4037; /* Dark brown */
+            --text-color: #5C3D2E; /* Brown text */
+            --border-radius: 10px;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        body {
+            color: var(--text-color);
+            background-color: var(--cream-color);
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #ffffff;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+        
+        .logo-img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary-color);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary-color);
+        }
+        
+        /* Cart Popup */
+        .cart-popup {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: right 0.3s ease;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-popup.active {
+            right: 0;
+        }
+        
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .cart-overlay.active {
+            display: block;
+        }
+        
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .cart-header h2 {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--accent-color);
+        }
+        
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-image {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin-top: 8px;
+        }
+        
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: var(--light-cream);
+            border: 1px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        .quantity {
+            margin: 0 10px;
+            font-weight: 600;
+            min-width: 20px;
+            text-align: center;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 15px;
+        }
+        
+        .cart-total {
+            padding: 20px 0;
+            border-top: 2px solid var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+        
+        .cart-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .cart-btn {
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .checkout-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .checkout-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .continue-shopping {
+            background-color: var(--light-cream);
+            color: var(--secondary-color);
+            border: 1px solid var(--primary-color);
+        }
+        
+        .continue-shopping:hover {
+            background-color: #f0e6d0;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+        
+        .empty-cart i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        /* Hero Section for Menu */
+        .menu-hero {
+            background: linear-gradient(rgba(255, 248, 231, 0.9), rgba(255, 248, 231, 0.9)), url('https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .menu-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .menu-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--dark-color);
+        }
+        
+        /* Menu Categories */
+        .menu-container {
+            padding: 60px 0;
+        }
+        
+        .menu-category {
+            margin-bottom: 60px;
+        }
+        
+        .category-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-color);
+            position: relative;
+        }
+        
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .menu-item-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .menu-item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-item-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary-color);
+        }
+        
+        .menu-item-details {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .menu-item-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+            line-height: 1.4;
+        }
+        
+        .menu-item-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        
+        .menu-add-to-cart-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: auto;
+        }
+        
+        .menu-add-to-cart-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--light-cream);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            color: var(--light-cream);
+        }
+        
+        .footer-logo i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+        
+        .footer-about p {
+            margin-bottom: 20px;
+            color: rgba(255, 248, 231, 0.9);
+        }
+        
+        .footer-links h3, .footer-contact h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: var(--light-cream);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            color: rgba(255, 248, 231, 0.9);
+        }
+        
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(212, 165, 116, 0.2);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: var(--light-cream);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 165, 116, 0.3);
+            font-size: 0.9rem;
+            color: rgba(255, 248, 231, 0.7);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .menu-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .category-title {
+                font-size: 2rem;
+            }
+            
+            .cart-popup {
+                width: 350px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px 0;
+            }
+            
+            .logo {
+                margin-bottom: 0;
+                font-size: 1.8rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+                z-index: 99;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+            }
+            
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .cart-icon {
+                margin-left: auto;
+                margin-right: 20px;
+            }
+            
+            .menu-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .menu-hero p {
+                font-size: 1.1rem;
+                padding: 0 20px;
+            }
+            
+            .category-title {
+                font-size: 1.8rem;
+            }
+            
+            .menu-items {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .cart-popup {
+                width: 100%;
+                right: -100%;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .menu-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .menu-hero p {
+                font-size: 1rem;
+            }
+            
+            .category-title {
+                font-size: 1.6rem;
+            }
+            
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .logo {
+                order: 1;
+                flex: 1;
+            }
+            
+            .mobile-menu-btn {
+                order: 2;
+            }
+            
+            .cart-icon {
+                order: 3;
+            }
+        }
+/* Beverages Category Styling */
+.menu-category {
+    margin-bottom: 80px;
+    padding: 30px;
+    background-color: var(--light-cream);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.category-title {
+    text-align: center;
+    font-size: 2.4rem;
+    color: var(--secondary-color);
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid var(--primary-color);
+    position: relative;
+    letter-spacing: 1px;
+}
+
+.category-title::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 4px;
+    background-color: var(--accent-color);
+    border-radius: 2px;
+}
+
+/* Grid Layout for Menu Items */
+.menu-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 35px;
+    padding: 10px;
+}
+
+/* Menu Item Cards */
+.menu-item-card {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    border: 1px solid #f0e6d0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.menu-item-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    border-color: var(--primary-color);
+}
+
+/* Image Styling */
+.menu-item-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 3px solid var(--primary-color);
+    transition: transform 0.3s ease;
+}
+
+.menu-item-card:hover .menu-item-image {
+    transform: scale(1.03);
+}
+
+/* Details Container */
+.menu-item-details {
+    padding: 25px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Item Name */
+.menu-item-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--secondary-color);
+    line-height: 1.4;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+}
+
+/* Price Styling */
+.menu-item-price {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    margin: 5px 0 15px 0;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+    padding-left: 10px;
+}
+
+
+/* Add to Cart Button */
+.menu-add-to-cart-btn {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: auto;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3);
+}
+
+.menu-add-to-cart-btn:hover {
+    background: linear-gradient(135deg, var(--secondary-color), var(--dark-color));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(139, 69, 19, 0.4);
+}
+
+.menu-add-to-cart-btn:active {
+    transform: translateY(0);
+}
+
+.menu-add-to-cart-btn i {
+    font-size: 1.2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .menu-items {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 30px;
+    }
+    
+    .category-title {
+        font-size: 2.1rem;
+    }
+    
+    .menu-item-name {
+        font-size: 1.3rem;
+    }
+    
+    .menu-item-price {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-category {
+        padding: 20px;
+        margin-bottom: 60px;
+    }
+    
+    .menu-items {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 25px;
+    }
+    
+    .category-title {
+        font-size: 1.9rem;
+        margin-bottom: 30px;
+    }
+    
+    .menu-item-details {
+        padding: 20px;
+    }
+    
+    .menu-item-name {
+        font-size: 1.2rem;
+        min-height: 50px;
+    }
+}
+
+@media (max-width: 576px) {
+    .menu-items {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+        margin: 0 auto;
+    }
+    
+    .category-title {
+        font-size: 1.7rem;
+    }
+    
+    .menu-item-image {
+        height: 180px;
+    }
+}
+
+/* Specific enhancement for Beverages category */
+.menu-category:has(.category-title:contains("Beverages")) {
+    background: linear-gradient(to bottom, #FFFDF9, #FFF8E7);
+}
+
+.menu-category:has(.category-title:contains("Beverages")) .category-title {
+    color: #8B5A2B;
+}
+
+.menu-category:has(.category-title:contains("Beverages")) .category-title::after {
+    background-color: #D2691E;
+}
+
+.menu-category:has(.category-title:contains("Beverages")) .menu-item-card {
+    border: 1px solid #e8d8b6;
+}
+
+.menu-category:has(.category-title:contains("Beverages")) .menu-item-card:hover {
+    border-color: #D2691E;
+}
+        
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="LOGO.png" alt="Lakshmi Bakes Logo" class="logo-img">
+            </div>
+            
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html" class="active">Menu</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li class="cart-icon">
+                        <a href="javascript:void(0)" id="cart-toggle">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Cart Popup -->
+    <div class="cart-popup" id="cart-popup">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will be added here dynamically -->
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Your cart is empty</p>
+                <p>Add some delicious food!</p>
+            </div>
+        </div>
+        
+        <div class="cart-total" style="display: none;">
+            <span>Total:</span>
+            <span id="cart-total-price">₹0</span>
+        </div>
+        
+        <div class="cart-actions" style="display: none;">
+            <button class="cart-btn checkout-btn">Proceed to Checkout</button>
+            <button class="cart-btn continue-shopping" id="continue-shopping">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="menu-hero" id="home">
+        <div class="container">
+            <h1>Our Delicious Menu</h1>
+            <p>Explore our wide variety of freshly prepared chat, fast food, ice creams, faloodas, and more. Each dish is crafted with love and the finest ingredients to satisfy your cravings.</p>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-container">
+        <div class="container">
+            <!-- Chat and Fast Food Category -->
+            <div class="menu-category">
+                <h2 class="category-title">Chat and Fast Food</h2>
+                <div class="menu-items">
+<!-- Chat and Fast Food Category - Fixed items -->
+<div class="menu-item-card">
+    <img src="https://cdn1.foodviva.com/static-content/food-images/snacks-recipes/pani-puri/pani-puri.jpg" alt="Pani Poori" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Pani Poori</h3>
+        <p class="menu-item-price">₹30</p>
+        <button class="menu-add-to-cart-btn" data-id="101" data-name="Pani Poori" data-price="30" data-image="https://cdn1.foodviva.com/static-content/food-images/snacks-recipes/pani-puri/pani-puri.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://vegecravings.com/wp-content/uploads/2018/06/Bhel-Puri-Recipe-Step-By-Step-Instructions.jpg" alt="Bhel Poori" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Bhel Poori</h3>
+        <p class="menu-item-price">₹40</p>
+        <button class="menu-add-to-cart-btn" data-id="102" data-name="Bhel Poori" data-price="40" data-image="https://vegecravings.com/wp-content/uploads/2018/06/Bhel-Puri-Recipe-Step-By-Step-Instructions.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://thewhiskaddict.com/wp-content/uploads/2025/01/IMG_1451-scaled.jpg" alt="Masala Poori" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Masala Poori</h3>
+        <p class="menu-item-price">₹50</p>
+        <button class="menu-add-to-cart-btn" data-id="103" data-name="Masala Poori" data-price="50" data-image="https://thewhiskaddict.com/wp-content/uploads/2025/01/IMG_1451-scaled.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://ministryofcurry.com/wp-content/uploads/2022/07/Dahi-Puri_-3.jpg" alt="Dahi Poori" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Dahi Poori</h3>
+        <p class="menu-item-price">₹40</p>
+        <button class="menu-add-to-cart-btn" data-id="104" data-name="Dahi Poori" data-price="40" data-image="https://ministryofcurry.com/wp-content/uploads/2022/07/Dahi-Puri_-3.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://www.whiskaffair.com/wp-content/uploads/2020/09/Veg-Cutlet-2-3.jpg" alt="Cutlet" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Cutlet</h3>
+        <p class="menu-item-price">₹50</p>
+        <button class="menu-add-to-cart-btn" data-id="105" data-name="Cutlet" data-price="50" data-image="https://www.whiskaffair.com/wp-content/uploads/2020/09/Veg-Cutlet-2-3.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://sirisblog198815040.wordpress.com/wp-content/uploads/2022/08/20220824_180942.jpg" alt="Cutlet Masala / Chat" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Cutlet Masala / Chat</h3>
+        <p class="menu-item-price">₹40</p>
+        <button class="menu-add-to-cart-btn" data-id="106" data-name="Cutlet Masala / Chat" data-price="40" data-image="https://sirisblog198815040.wordpress.com/wp-content/uploads/2022/08/20220824_180942.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://www.whiskaffair.com/wp-content/uploads/2021/04/Samosa-Chaat-2-3.jpg" alt="Samosa Chat" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Samosa Chat</h3>
+        <p class="menu-item-price">₹40</p>
+        <button class="menu-add-to-cart-btn" data-id="107" data-name="Samosa Chat" data-price="40" data-image="https://www.whiskaffair.com/wp-content/uploads/2021/04/Samosa-Chaat-2-3.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://spiceindiaonline.com/wp-content/uploads/2020/07/Photo_1593905100097-scaled.jpg" alt="Mushroom Kalan" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Mushroom Kalan</h3>
+        <p class="menu-item-price">₹40</p>
+        <button class="menu-add-to-cart-btn" data-id="108" data-name="Mushroom Kalan" data-price="40" data-image="https://spiceindiaonline.com/wp-content/uploads/2020/07/Photo_1593905100097-scaled.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2023/08/soya-chunks-dry.jpg" alt="Soya Chat" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Soya Chat</h3>
+        <p class="menu-item-price">₹50</p>
+        <button class="menu-add-to-cart-btn" data-id="109" data-name="Soya Chat" data-price="50" data-image="https://www.indianhealthyrecipes.com/wp-content/uploads/2023/08/soya-chunks-dry.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://images.immediate.co.uk/production/volatile/sites/30/2024/09/GobiManchurian-ad8498d.jpg" alt="Gobi Manchurian" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Gobi Manchurian</h3>
+        <p class="menu-item-price">₹80</p>
+        <button class="menu-add-to-cart-btn" data-id="110" data-name="Gobi Manchurian" data-price="80" data-image="https://images.immediate.co.uk/production/volatile/sites/30/2024/09/GobiManchurian-ad8498d.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://i0.wp.com/www.chitrasfoodbook.com/wp-content/uploads/2016/09/soya-chunks-manchurian-recipe-1.jpg?w=1200&ssl=1" alt="Soya Manchurian" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Soya Manchurian</h3>
+        <p class="menu-item-price">₹80</p>
+        <button class="menu-add-to-cart-btn" data-id="111" data-name="Soya Manchurian" data-price="80" data-image="https://i0.wp.com/www.chitrasfoodbook.com/wp-content/uploads/2016/09/soya-chunks-manchurian-recipe-1.jpg?w=1200&ssl=1">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://shwetainthekitchen.com/wp-content/uploads/2023/06/veg-fried-rice.jpg" alt="Veg Fried Rice" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Veg Fried Rice</h3>
+        <p class="menu-item-price">₹70</p>
+        <button class="menu-add-to-cart-btn" data-id="112" data-name="Veg Fried Rice" data-price="70" data-image="https://shwetainthekitchen.com/wp-content/uploads/2023/06/veg-fried-rice.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- Fries Category - Fixed items -->
+<div class="menu-item-card">
+    <img src="https://thecozycook.com/wp-content/uploads/2020/02/Copycat-McDonalds-French-Fries-.jpg" alt="French Fries" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">French Fries</h3>
+        <p class="menu-item-price">₹40</p>
+        <button class="menu-add-to-cart-btn" data-id="201" data-name="French Fries" data-price="40" data-image="https://thecozycook.com/wp-content/uploads/2020/02/Copycat-McDonalds-French-Fries-.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://aubree.in/uploads/products/file_68bab02d157644.73015685.jpg" alt="French Peri Peri" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">French Peri Peri</h3>
+        <p class="menu-item-price">₹70</p>
+        <button class="menu-add-to-cart-btn" data-id="202" data-name="French Peri Peri" data-price="70" data-image="https://aubree.in/uploads/products/file_68bab02d157644.73015685.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://www.bunsinmyoven.com/wp-content/uploads/2023/09/thumb-4-500x500.jpg" alt="Cheesy Fries" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Cheesy Fries</h3>
+        <p class="menu-item-price">₹80</p>
+        <button class="menu-add-to-cart-btn" data-id="203" data-name="Cheesy Fries" data-price="80" data-image="https://www.bunsinmyoven.com/wp-content/uploads/2023/09/thumb-4-500x500.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://selfiefamily.com/wp-content/uploads/2021/03/Chicken-Nuggets-5-Pcs.jpg" alt="Chicken Nuggets (5 Pcs)" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Chicken Nuggets (5 Pcs)</h3>
+        <p class="menu-item-price">₹75</p>
+        <button class="menu-add-to-cart-btn" data-id="204" data-name="Chicken Nuggets (5 Pcs)" data-price="75" data-image="https://selfiefamily.com/wp-content/uploads/2021/03/Chicken-Nuggets-5-Pcs.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://ichef.bbci.co.uk/food/ic/food_16x9_832/recipes/breaded_chicken_nuggets_35643_16x9.jpg" alt="Chicken Finger Nuggets (5 Pcs)" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Chicken Finger Nuggets (5 Pcs)</h3>
+        <p class="menu-item-price">₹75</p>
+        <button class="menu-add-to-cart-btn" data-id="205" data-name="Chicken Finger Nuggets (5 Pcs)" data-price="75" data-image="https://ichef.bbci.co.uk/food/ic/food_16x9_832/recipes/breaded_chicken_nuggets_35643_16x9.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://www.greenchickchop.in/cdn/shop/files/CrispyChickenFinger_1__result.webp?v=1682588223" alt="Chicken Fingers (8 Pcs)" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Chicken Fingers (8 Pcs)</h3>
+        <p class="menu-item-price">₹80</p>
+        <button class="menu-add-to-cart-btn" data-id="206" data-name="Chicken Fingers (8 Pcs)" data-price="80" data-image="https://www.greenchickchop.in/cdn/shop/files/CrispyChickenFinger_1__result.webp?v=1682588223">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- Ice Cream Scoop Category - Fixed items -->
+<div class="menu-item-card">
+    <img src="https://5.imimg.com/data5/SELLER/Default/2022/1/WT/PY/TY/49073197/vanilla-500x500.jpg" alt="Vanilla" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Vanilla</h3>
+        <p class="menu-item-price">₹50</p>
+        <button class="menu-add-to-cart-btn" data-id="301" data-name="Vanilla" data-price="50" data-image="https://5.imimg.com/data5/SELLER/Default/2022/1/WT/PY/TY/49073197/vanilla-500x500.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://www.sanjanafeasts.co.uk/wp-content/uploads/2021/08/Strawberry-Cheesecake-Falooda.jpg" alt="Strawberry" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Strawberry</h3>
+        <p class="menu-item-price">₹60</p>
+        <button class="menu-add-to-cart-btn" data-id="302" data-name="Strawberry" data-price="60" data-image="https://www.sanjanafeasts.co.uk/wp-content/uploads/2021/08/Strawberry-Cheesecake-Falooda.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://www.sharmispassions.com/wp-content/uploads/2020/12/35135989702_9ce5ac845b_o-475x375.jpg" alt="Butter Scotch" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Butter Scotch</h3>
+        <p class="menu-item-price">₹60</p>
+        <button class="menu-add-to-cart-btn" data-id="303" data-name="Butter Scotch" data-price="60" data-image="https://www.sharmispassions.com/wp-content/uploads/2020/12/35135989702_9ce5ac845b_o-475x375.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZm_URys-mX9SGivCfsEWjBXvACZZ7saCmCw&s" alt="Mango" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Mango</h3>
+        <p class="menu-item-price">₹60</p>
+        <button class="menu-add-to-cart-btn" data-id="304" data-name="Mango" data-price="60" data-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZm_URys-mX9SGivCfsEWjBXvACZZ7saCmCw&s">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://www.cadburydessertscorner.com/hubfs/dc-website-2022/web-stories/eid-al-fitr-chocolate-falooda-ice-cream-fusion-a-decadent-treat-you-need-to-try/eid-al-fitr-chocolate-falooda-ice-cream-fusion-a-decadent-treat-you-need-to-try-feature.webp" alt="Chocolate" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Chocolate</h3>
+        <p class="menu-item-price">₹60</p>
+        <button class="menu-add-to-cart-btn" data-id="305" data-name="Chocolate" data-price="60" data-image="https://www.cadburydessertscorner.com/hubfs/dc-website-2022/web-stories/eid-al-fitr-chocolate-falooda-ice-cream-fusion-a-decadent-treat-you-need-to-try/eid-al-fitr-chocolate-falooda-ice-cream-fusion-a-decadent-treat-you-need-to-try-feature.webp">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://selfiefamily.com/wp-content/uploads/2022/06/Black-Currant-Falooda.jpg" alt="Black Currant" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Black Currant</h3>
+        <p class="menu-item-price">₹60</p>
+        <button class="menu-add-to-cart-btn" data-id="306" data-name="Black Currant" data-price="60" data-image="https://selfiefamily.com/wp-content/uploads/2022/06/Black-Currant-Falooda.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://bakewithshivesh.com/wp-content/uploads/2023/05/IMG-0442-scaled.jpg" alt="Hot Brownie" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Hot Brownie</h3>
+        <p class="menu-item-price">₹80</p>
+        <button class="menu-add-to-cart-btn" data-id="307" data-name="Hot Brownie" data-price="80" data-image="https://bakewithshivesh.com/wp-content/uploads/2023/05/IMG-0442-scaled.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://laurenslatest.com/wp-content/uploads/2023/09/DSC00346-min-scaled.jpg" alt="Hot Brownie with Ice Cream" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Hot Brownie with Ice Cream</h3>
+        <p class="menu-item-price">₹100</p>
+        <button class="menu-add-to-cart-btn" data-id="308" data-name="Hot Brownie with Ice Cream" data-price="100" data-image="https://laurenslatest.com/wp-content/uploads/2023/09/DSC00346-min-scaled.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<!-- Falooda Category - Fixed items -->
+<div class="menu-item-card">
+    <img src="https://selfiefamily.com/wp-content/uploads/2022/06/Vanilla-Falooda.jpg" alt="Vanilla Falooda" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Vanilla Falooda</h3>
+        <p class="menu-item-price">₹100</p>
+        <button class="menu-add-to-cart-btn" data-id="401" data-name="Vanilla Falooda" data-price="100" data-image="https://selfiefamily.com/wp-content/uploads/2022/06/Vanilla-Falooda.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://img.freepik.com/free-photo/strawberry-milkshake-with-ice-table_140725-5486.jpg?semt=ais_hybrid&w=740&q=80" alt="Strawberry Falooda" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Strawberry Falooda</h3>
+        <p class="menu-item-price">₹100</p>
+        <button class="menu-add-to-cart-btn" data-id="402" data-name="Strawberry Falooda" data-price="100" data-image="https://img.freepik.com/free-photo/strawberry-milkshake-with-ice-table_140725-5486.jpg?semt=ais_hybrid&w=740&q=80">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://www.sharmispassions.com/wp-content/uploads/2020/12/35135989702_9ce5ac845b_o-475x270.jpg" alt="Butter Scotch Falooda" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Butter Scotch Falooda</h3>
+        <p class="menu-item-price">₹120</p>
+        <button class="menu-add-to-cart-btn" data-id="403" data-name="Butter Scotch Falooda" data-price="120" data-image="https://www.sharmispassions.com/wp-content/uploads/2020/12/35135989702_9ce5ac845b_o-475x270.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://www.spiceupthecurry.com/wp-content/uploads/2022/03/Mango-falooda-1.jpg" alt="Mango Falooda" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Mango Falooda</h3>
+        <p class="menu-item-price">₹120</p>
+        <button class="menu-add-to-cart-btn" data-id="404" data-name="Mango Falooda" data-price="120" data-image="https://www.spiceupthecurry.com/wp-content/uploads/2022/03/Mango-falooda-1.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://www.cadburydessertscorner.com/hubfs/dc-website-2022/web-stories/eid-al-fitr-chocolate-falooda-ice-cream-fusion-a-decadent-treat-you-need-to-try/eid-al-fitr-chocolate-falooda-ice-cream-fusion-a-decadent-treat-you-need-to-try-feature.webp" alt="Chocolate Falooda" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Chocolate Falooda</h3>
+        <p class="menu-item-price">₹120</p>
+        <button class="menu-add-to-cart-btn" data-id="405" data-name="Chocolate Falooda" data-price="120" data-image="https://www.cadburydessertscorner.com/hubfs/dc-website-2022/web-stories/eid-al-fitr-chocolate-falooda-ice-cream-fusion-a-decadent-treat-you-need-to-try/eid-al-fitr-chocolate-falooda-ice-cream-fusion-a-decadent-treat-you-need-to-try-feature.webp">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://weikfield.com/wp-content/uploads/2024/08/Kesar-Pista-Falooda-Pudding-v1.jpg" alt="Pista Falooda" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Pista Falooda</h3>
+        <p class="menu-item-price">₹125</p>
+        <button class="menu-add-to-cart-btn" data-id="406" data-name="Pista Falooda" data-price="125" data-image="https://weikfield.com/wp-content/uploads/2024/08/Kesar-Pista-Falooda-Pudding-v1.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://selfiefamily.com/wp-content/uploads/2022/06/Black-Currant-Falooda.jpg" alt="Black-Currant-Falooda" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Black-Currant-Falooda</h3>
+        <p class="menu-item-price">₹125</p>
+        <button class="menu-add-to-cart-btn" data-id="407" data-name="Black-Currant-Falooda" data-price="125" data-image="https://selfiefamily.com/wp-content/uploads/2022/06/Black-Currant-Falooda.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://www.mygingergarlickitchen.com/wp-content/rich-markup-images/4x3/4x3-falooda-recipe.jpg" alt="Special Falooda" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Special Falooda</h3>
+        <p class="menu-item-price">₹135</p>
+        <button class="menu-add-to-cart-btn" data-id="408" data-name="Special Falooda" data-price="135" data-image="https://www.mygingergarlickitchen.com/wp-content/rich-markup-images/4x3/4x3-falooda-recipe.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+
+<div class="menu-item-card">
+    <img src="https://carveyourcraving.com/wp-content/uploads/2020/09/gulab-jamun-mousse-layered-dessert.jpg" alt="Gulab Jamun Falooda" class="menu-item-image">
+    <div class="menu-item-details">
+        <h3 class="menu-item-name">Gulab Jamun Falooda</h3>
+        <p class="menu-item-price">₹140</p>
+        <button class="menu-add-to-cart-btn" data-id="409" data-name="Gulab Jamun Falooda" data-price="140" data-image="https://carveyourcraving.com/wp-content/uploads/2020/09/gulab-jamun-mousse-layered-dessert.jpg">
+            Add to Cart
+        </button>
+    </div>
+</div>
+                </div>
+            </div>
+
+            <!-- Mojito Category -->
+<div class="menu-category">
+    <h2 class="category-title">Mojito</h2>
+    <div class="menu-items">
+        <!-- Item 1 -->
+        <div class="menu-item-card">
+            <img src="https://agratefulmeal.com/wp-content/uploads/2023/02/blue-mojito-curacao-cocktail-featured.jpg" alt="Blue Lime Mojito" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Blue Lime Mojito</h3>
+                <p class="menu-item-price">₹70</p>
+                <button class="menu-add-to-cart-btn" data-id="501" data-name="Blue Lime Mojito" data-price="70" data-image="https://agratefulmeal.com/wp-content/uploads/2023/02/blue-mojito-curacao-cocktail-featured.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <!-- Item 2 -->
+        <div class="menu-item-card">
+            <img src="https://leitesculinaria.com/wp-content/uploads/2021/06/mexican-mojito.jpg" alt="Mint Lime Mojito" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Mint Lime Mojito</h3>
+                <p class="menu-item-price">₹75</p>
+                <button class="menu-add-to-cart-btn" data-id="502" data-name="Mint Lime Mojito" data-price="75" data-image="https://leitesculinaria.com/wp-content/uploads/2021/06/mexican-mojito.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bread Omelette Category -->
+<div class="menu-category">
+    <h2 class="category-title">Bread Omelette</h2>
+    <div class="menu-items">
+        <!-- Item 1 -->
+        <div class="menu-item-card">
+            <img src="https://www.awesomecuisine.com/wp-content/uploads/2020/03/bread-omelette.jpg" alt="Bread Omelette" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Bread Omelette</h3>
+                <p class="menu-item-price">₹50</p>
+                <button class="menu-add-to-cart-btn" data-id="503" data-name="Bread Omelette" data-price="50" data-image="https://www.awesomecuisine.com/wp-content/uploads/2020/03/bread-omelette.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <!-- Item 2 -->
+        <div class="menu-item-card">
+            <img src="https://www.foodnetwork.com/content/dam/images/food/fullset/2020/02/10/0/FNK_One-Pan-Egg-Cheese-Omelet-Sandwich_H1_s4x3.jpg" alt="Cheesy Bread Omelette" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Cheesy Bread Omelette</h3>
+                <p class="menu-item-price">₹60</p>
+                <button class="menu-add-to-cart-btn" data-id="504" data-name="Cheesy Bread Omelette" data-price="60" data-image="https://www.foodnetwork.com/content/dam/images/food/fullset/2020/02/10/0/FNK_One-Pan-Egg-Cheese-Omelet-Sandwich_H1_s4x3.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Burger Category -->
+<div class="menu-category">
+    <h2 class="category-title">Burger</h2>
+    <div class="menu-items">
+        <!-- Item 1 -->
+        <div class="menu-item-card">
+            <img src="https://images.slurrp.com/prod/recipe_images/transcribe/snack/Vegetable-Burger.webp" alt="Veg Burger" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Veg Burger</h3>
+                <p class="menu-item-price">₹70</p>
+                <button class="menu-add-to-cart-btn" data-id="601" data-name="Veg Burger" data-price="70" data-image="https://images.slurrp.com/prod/recipe_images/transcribe/snack/Vegetable-Burger.webp">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <!-- Item 2 -->
+        <div class="menu-item-card">
+            <img src="https://www.thecookingcollective.com.au/wp-content/uploads/2025/03/chicken-burgers-5-of-14.jpg" alt="Chicken Burger" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Chicken Burger</h3>
+                <p class="menu-item-price">₹90</p>
+                <button class="menu-add-to-cart-btn" data-id="602" data-name="Chicken Burger" data-price="90" data-image="https://www.thecookingcollective.com.au/wp-content/uploads/2025/03/chicken-burgers-5-of-14.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <!-- Item 3 -->
+        <div class="menu-item-card">
+            <img src="https://www.familyfoodonthetable.com/wp-content/uploads/2025/05/Cheddar-chicken-burgers-square-1200.jpg" alt="Cheesy Chicken Burger" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Cheesy Chicken Burger</h3>
+                <p class="menu-item-price">₹100</p>
+                <button class="menu-add-to-cart-btn" data-id="603" data-name="Cheesy Chicken Burger" data-price="100" data-image="https://www.familyfoodonthetable.com/wp-content/uploads/2025/05/Cheddar-chicken-burgers-square-1200.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="menu-item-card">
+            <img src="https://www.licious.in/blog/wp-content/uploads/2022/08/shutterstock_2014376390.jpg" alt="Tandoori Chicken Burger" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Tandoori Chicken Burger</h3>
+                <p class="menu-item-price">₹100</p>
+                <button class="menu-add-to-cart-btn" data-id="604" data-name="Tandoori Chicken Burger" data-price="100" data-image="https://www.licious.in/blog/wp-content/uploads/2022/08/shutterstock_2014376390.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Beverages Category -->
+<div class="menu-category">
+    <h2 class="category-title">Beverages</h2>
+    <div class="menu-items">
+        <div class="menu-item-card">
+            <img src="https://www.sandooksutras.com/cdn/shop/articles/Is_hot_milk_good_for_constipation.png?v=1726667342" alt="Hot Milk" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Hot Milk</h3>
+                <p class="menu-item-price">₹20</p>
+                <button class="menu-add-to-cart-btn" data-id="701" data-name="Hot Milk" data-price="20" data-image="https://www.sandooksutras.com/cdn/shop/articles/Is_hot_milk_good_for_constipation.png?v=1726667342">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+                        
+        <div class="menu-item-card">
+            <img src="https://www.sharmispassions.com/wp-content/uploads/2012/12/cardamom-tea3.jpg" alt="Tea" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Tea</h3>
+                <p class="menu-item-price">₹15</p>
+                <button class="menu-add-to-cart-btn" data-id="702" data-name="Tea" data-price="15" data-image="https://www.sharmispassions.com/wp-content/uploads/2012/12/cardamom-tea3.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://www.sharmispassions.com/wp-content/uploads/2012/01/filter-coffee-recipe8.jpg" alt="Filter Coffee" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Filter Coffee</h3>
+                <p class="menu-item-price">₹25</p>
+                <button class="menu-add-to-cart-btn" data-id="703" data-name="Filter Coffee" data-price="25" data-image="https://www.sharmispassions.com/wp-content/uploads/2012/01/filter-coffee-recipe8.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://resize.indiatvnews.com/en/resize/newbucket/1200_-/2025/01/black-tea-1737697145.jpg" alt="Black Tea" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Black Tea</h3>
+                <p class="menu-item-price">₹10</p>
+                <button class="menu-add-to-cart-btn" data-id="704" data-name="Black Tea" data-price="10" data-image="https://resize.indiatvnews.com/en/resize/newbucket/1200_-/2025/01/black-tea-1737697145.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://weaverscoffee.com/cdn/shop/articles/1_600x.png?v=1568421338" alt="Black Coffee" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Black Coffee</h3>
+                <p class="menu-item-price">₹10</p>
+                <button class="menu-add-to-cart-btn" data-id="705" data-name="Black Coffee" data-price="10" data-image="https://weaverscoffee.com/cdn/shop/articles/1_600x.png?v=1568421338">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://static.toiimg.com/thumb/57788072.cms?imgsize=208156&width=800&height=800" alt="Lemon Tea" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Lemon Tea</h3>
+                <p class="menu-item-price">₹20</p>
+                <button class="menu-add-to-cart-btn" data-id="706" data-name="Lemon Tea" data-price="20" data-image="https://static.toiimg.com/thumb/57788072.cms?imgsize=208156&width=800&height=800">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://cdn.shopify.com/s/files/1/0758/6929/0779/files/Masala_Tea_-_Annams_Recipes_Shop_2_480x480.jpg?v=1732347934" alt="Masala Tea" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Masala Tea</h3>
+                <p class="menu-item-price">₹20</p>
+                <button class="menu-add-to-cart-btn" data-id="707" data-name="Masala Tea" data-price="20" data-image="https://cdn.shopify.com/s/files/1/0758/6929/0779/files/Masala_Tea_-_Annams_Recipes_Shop_2_480x480.jpg?v=1732347934">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://cdn.prod.website-files.com/622a6fe969eefa25142deced/689fa40926b5953550bbdc81_tea%20with%20ginger.png" alt="Ginger Tea" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Ginger Tea</h3>
+                <p class="menu-item-price">₹20</p>
+                <button class="menu-add-to-cart-btn" data-id="708" data-name="Ginger Tea" data-price="20" data-image="https://cdn.prod.website-files.com/622a6fe969eefa25142deced/689fa40926b5953550bbdc81_tea%20with%20ginger.png">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://media.istockphoto.com/id/1128172520/photo/tea-served-in-a-clay-cup-with-background.jpg?s=612x612&w=0&k=20&c=4omaTXOGBUsc6-BWLJlz26E22c5PkV7Yh-v0Mf-xHQw=" alt="Cardamom Tea" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Cardamom Tea</h3>
+                <p class="menu-item-price">₹20</p>
+                <button class="menu-add-to-cart-btn" data-id="709" data-name="Cardamom Tea" data-price="20" data-image="https://media.istockphoto.com/id/1128172520/photo/tea-served-in-a-clay-cup-with-background.jpg?s=612x612&w=0&k=20&c=4omaTXOGBUsc6-BWLJlz26E22c5PkV7Yh-v0Mf-xHQw=">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://i.pinimg.com/564x/14/74/fb/1474fbcddf6fc29d21f05e291d19eba7.jpg" alt="Horlicks" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Horlicks</h3>
+                <p class="menu-item-price">₹25</p>
+                <button class="menu-add-to-cart-btn" data-id="710" data-name="Horlicks" data-price="25" data-image="https://i.pinimg.com/564x/14/74/fb/1474fbcddf6fc29d21f05e291d19eba7.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://i.pinimg.com/564x/93/d6/de/93d6de571642dd917f63b8b736da0fe9.jpg" alt="Boost" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Boost</h3>
+                <p class="menu-item-price">₹25</p>
+                <button class="menu-add-to-cart-btn" data-id="711" data-name="Boost" data-price="25" data-image="https://i.pinimg.com/564x/93/d6/de/93d6de571642dd917f63b8b736da0fe9.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://www.vahdam.com/cdn/shop/articles/Green_Tea_Header_copy.jpg?v=1714738610&width=2048" alt="Green Tea" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Green Tea</h3>
+                <p class="menu-item-price">₹20</p>
+                <button class="menu-add-to-cart-btn" data-id="712" data-name="Green Tea" data-price="20" data-image="https://www.vahdam.com/cdn/shop/articles/Green_Tea_Header_copy.jpg?v=1714738610&width=2048">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://freshleafteas.in/cdn/shop/articles/istockphoto-1142669969-612x612.jpg?v=1738414547" alt="Honey Lemon Tea" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Honey Lemon Tea</h3>
+                <p class="menu-item-price">₹25</p>
+                <button class="menu-add-to-cart-btn" data-id="713" data-name="Honey Lemon Tea" data-price="25" data-image="https://freshleafteas.in/cdn/shop/articles/istockphoto-1142669969-612x612.jpg?v=1738414547">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://m.media-amazon.com/images/I/81wRDw6f9SL._AC_UF350,350_QL80_.jpg" alt="Sukku Tea" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Sukku Tea</h3>
+                <p class="menu-item-price">₹20</p>
+                <button class="menu-add-to-cart-btn" data-id="714" data-name="Sukku Tea" data-price="20" data-image="https://m.media-amazon.com/images/I/81wRDw6f9SL._AC_UF350,350_QL80_.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://gowrishop.com/wp-content/uploads/2021/01/1-8.jpg" alt="Sukku Milk" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Sukku Milk</h3>
+                <p class="menu-item-price">₹20</p>
+                <button class="menu-add-to-cart-btn" data-id="715" data-name="Sukku Milk" data-price="20" data-image="https://gowrishop.com/wp-content/uploads/2021/01/1-8.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://traditionallymodernfood.com/wp-content/uploads/2022/11/sukku-coffee-sukku-malli-kaapi-20.jpeg" alt="Sukku Coffee" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Sukku Coffee</h3>
+                <p class="menu-item-price">₹20</p>
+                <button class="menu-add-to-cart-btn" data-id="716" data-name="Sukku Coffee" data-price="20" data-image="https://traditionallymodernfood.com/wp-content/uploads/2022/11/sukku-coffee-sukku-malli-kaapi-20.jpeg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Milk Shakes Category -->
+<div class="menu-category">
+    <h2 class="category-title">Milk Shakes</h2>
+    <div class="menu-items">
+        <div class="menu-item-card">
+            <img src="https://www.foodandwine.com/thmb/aYv9IwIyM4EKLL0o7W1CUSfjXzU=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Vanilla-Milkshake-FT-MAG-RECIPE-0325-4ad53abc27a74f7687e510cc17d28d1d.jpg" alt="Vanilla Shake" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Vanilla Shake</h3>
+                <p class="menu-item-price">₹60</p>
+                <button class="menu-add-to-cart-btn" data-id="801" data-name="Vanilla Shake" data-price="60" data-image="https://www.foodandwine.com/thmb/aYv9IwIyM4EKLL0o7W1CUSfjXzU=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Vanilla-Milkshake-FT-MAG-RECIPE-0325-4ad53abc27a74f7687e510cc17d28d1d.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+                        
+        <div class="menu-item-card">
+            <img src="https://www.thehungrybites.com/wp-content/uploads/2023/06/Strawberry-milkshake-frappuccino-featured.jpg" alt="Strawberry Shake" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Strawberry Shake</h3>
+                <p class="menu-item-price">₹60</p>
+                <button class="menu-add-to-cart-btn" data-id="802" data-name="Strawberry Shake" data-price="60" data-image="https://www.thehungrybites.com/wp-content/uploads/2023/06/Strawberry-milkshake-frappuccino-featured.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://entirelyelizabeth.com/wp-content/uploads/2022/10/IMG_3638-3.jpg" alt="Butter Scotch Shake" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Butter Scotch Shake</h3>
+                <p class="menu-item-price">₹70</p>
+                <button class="menu-add-to-cart-btn" data-id="803" data-name="Butter Scotch Shake" data-price="70" data-image="https://entirelyelizabeth.com/wp-content/uploads/2022/10/IMG_3638-3.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://aromaticessence.co/wp-content/uploads/2021/04/Mango_shake_1.jpg" alt="Mango Shake" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Mango Shake</h3>
+                <p class="menu-item-price">₹70</p>
+                <button class="menu-add-to-cart-btn" data-id="804" data-name="Mango Shake" data-price="70" data-image="https://aromaticessence.co/wp-content/uploads/2021/04/Mango_shake_1.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://cookilicious.com/wp-content/uploads/2025/01/Brownie-Milkshake-Recipe-20-scaled.jpg" alt="Chocolate Shake" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Chocolate Shake</h3>
+                <p class="menu-item-price">₹70</p>
+                <button class="menu-add-to-cart-btn" data-id="805" data-name="Chocolate Shake" data-price="70" data-image="https://cookilicious.com/wp-content/uploads/2025/01/Brownie-Milkshake-Recipe-20-scaled.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://cdn.grofers.com/assets/search/usecase/banner/pista_milkshake_01.png" alt="Pista Shake" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Pista Shake</h3>
+                <p class="menu-item-price">₹70</p>
+                <button class="menu-add-to-cart-btn" data-id="806" data-name="Pista Shake" data-price="70" data-image="https://cdn.grofers.com/assets/search/usecase/banner/pista_milkshake_01.png">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://cdn.grofers.com/assets/search/usecase/banner/blackcurrant_shake_01.png" alt="Black Currant Shake" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Black Currant Shake</h3>
+                <p class="menu-item-price">₹70</p>
+                <button class="menu-add-to-cart-btn" data-id="807" data-name="Black Currant Shake" data-price="70" data-image="https://cdn.grofers.com/assets/search/usecase/banner/blackcurrant_shake_01.png">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" alt="Oreo Shake" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Oreo Shake</h3>
+                <p class="menu-item-price">₹90</p>
+                <button class="menu-add-to-cart-btn" data-id="808" data-name="Oreo Shake" data-price="90" data-image="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://img-global.cpcdn.com/recipes/0356d515b24176dc/680x781cq80/oreo-kit-kat-shake-recipe-main-photo.jpg" alt="Kitkat Shake" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Kitkat Shake</h3>
+                <p class="menu-item-price">₹95</p>
+                <button class="menu-add-to-cart-btn" data-id="809" data-name="Kitkat Shake" data-price="95" data-image="https://img-global.cpcdn.com/recipes/0356d515b24176dc/680x781cq80/oreo-kit-kat-shake-recipe-main-photo.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://www.vegrecipesofindia.com/wp-content/uploads/2024/12/sharjah-shake.jpg" alt="Sharjah Shake" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Sharjah Shake</h3>
+                <p class="menu-item-price">₹70</p>
+                <button class="menu-add-to-cart-btn" data-id="810" data-name="Sharjah Shake" data-price="70" data-image="https://www.vegrecipesofindia.com/wp-content/uploads/2024/12/sharjah-shake.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://mozismenu.com/wp-content/uploads/2017/09/Sharjah-Shake-1-1.jpg" alt="Chocolate Sharjah Shake" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Chocolate Sharjah Shake</h3>
+                <p class="menu-item-price">₹70</p>
+                <button class="menu-add-to-cart-btn" data-id="811" data-name="Chocolate Sharjah Shake" data-price="70" data-image="https://mozismenu.com/wp-content/uploads/2017/09/Sharjah-Shake-1-1.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://butfirstchai.com/wp-content/uploads/2020/07/aval-milk-recipe.jpg" alt="Badam Milk" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Aval Milk</h3>
+                <p class="menu-item-price">₹70</p>
+                <button class="menu-add-to-cart-btn" data-id="812" data-name="Aval Milk" data-price="70" data-image="https://butfirstchai.com/wp-content/uploads/2020/07/aval-milk-recipe.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>                       
+    </div>
+</div>
+
+<!-- Juices Category -->
+<div class="menu-category">
+    <h2 class="category-title">Juices</h2>
+    <div class="menu-items">
+        <div class="menu-item-card">
+            <img src="https://kuvings.com/cdn/shop/articles/aea141ea2df18774ae085f1809af3268_47c56a92-b011-4b6c-bbeb-72a6166313a5.jpg?v=1756690940&width=1080" alt="Apple Juice" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Apple Juice</h3>
+                <p class="menu-item-price">₹60</p>
+                <button class="menu-add-to-cart-btn" data-id="901" data-name="Apple Juice" data-price="60" data-image="https://kuvings.com/cdn/shop/articles/aea141ea2df18774ae085f1809af3268_47c56a92-b011-4b6c-bbeb-72a6166313a5.jpg?v=1756690940&width=1080">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+                        
+        <div class="menu-item-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Orangejuice.jpg" alt="Orange Juice" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Orange Juice</h3>
+                <p class="menu-item-price">₹50</p>
+                <button class="menu-add-to-cart-btn" data-id="902" data-name="Orange Juice" data-price="50" data-image="https://upload.wikimedia.org/wikipedia/commons/0/05/Orangejuice.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://www.sharmispassions.com/wp-content/uploads/2013/04/sweet-lime-juice1.jpg" alt="Mosambi Juice" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Mosambi Juice</h3>
+                <p class="menu-item-price">₹50</p>
+                <button class="menu-add-to-cart-btn" data-id="903" data-name="Mosambi Juice" data-price="50" data-image="https://www.sharmispassions.com/wp-content/uploads/2013/04/sweet-lime-juice1.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://vaya.in/recipes/wp-content/uploads/2019/07/Muskmelon-Juice.jpg" alt="Musk Melon Juice" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Musk Melon Juice</h3>
+                <p class="menu-item-price">₹40</p>
+                <button class="menu-add-to-cart-btn" data-id="904" data-name="Musk Melon Juice" data-price="40" data-image="https://vaya.in/recipes/wp-content/uploads/2019/07/Muskmelon-Juice.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://www.rebootwithjoe.com/wp-content/uploads/2012/05/watermelon-pineapple-juice.jpg" alt="Water Melon Juice" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Water Melon Juice</h3>
+                <p class="menu-item-price">₹40</p>
+                <button class="menu-add-to-cart-btn" data-id="905" data-name="Water Melon Juice" data-price="40" data-image="https://www.rebootwithjoe.com/wp-content/uploads/2012/05/watermelon-pineapple-juice.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://vaya.in/recipes/wp-content/uploads/2018/02/Grape-Juice.jpg" alt="Grapes Juice" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Grapes Juice</h3>
+                <p class="menu-item-price">₹50</p>
+                <button class="menu-add-to-cart-btn" data-id="906" data-name="Grapes Juice" data-price="50" data-image="https://vaya.in/recipes/wp-content/uploads/2018/02/Grape-Juice.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-item-card">
+            <img src="https://b3fcdc12.delivery.rocketcdn.me/wp-content/uploads/2025/07/mango-pineapple-juice.jpg" alt="Pineapple Juice" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Pineapple Juice</h3>
+                <p class="menu-item-price">₹50</p>
+                <button class="menu-add-to-cart-btn" data-id="907" data-name="Pineapple Juice" data-price="50" data-image="https://b3fcdc12.delivery.rocketcdn.me/wp-content/uploads/2025/07/mango-pineapple-juice.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2021/05/pomegranate-juice-recipe.jpg" alt="Pomegranate Juice" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Pomegranate Juice</h3>
+                <p class="menu-item-price">₹60</p>
+                <button class="menu-add-to-cart-btn" data-id="908" data-name="Pomegranate Juice" data-price="60" data-image="https://www.indianhealthyrecipes.com/wp-content/uploads/2021/05/pomegranate-juice-recipe.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>                   
+    </div>
+</div>
+
+<!-- Fried Momos Category -->
+<div class="menu-category">
+    <h2 class="category-title">Fried Momos (5 Pcs)</h2>
+    <div class="menu-items">
+        <div class="menu-item-card">
+            <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2022/03/veg-grilled-sandwich-recipe.jpg" alt="Veg Momos" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Veg Momos</h3>
+                <p class="menu-item-price">₹60</p>
+                <button class="menu-add-to-cart-btn" data-id="1001" data-name="Veg Momos" data-price="60" data-image="https://www.indianhealthyrecipes.com/wp-content/uploads/2022/03/veg-grilled-sandwich-recipe.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+                        
+        <div class="menu-item-card">
+            <img src="https://recipesbyclare.com/assets/images/1737381893194-8lkj9vk9.webp" alt="Corn & Cheese Momos" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Corn & Cheese Momos</h3>
+                <p class="menu-item-price">₹90</p>
+                <button class="menu-add-to-cart-btn" data-id="1002" data-name="Corn & Cheese Momos" data-price="90" data-image="https://recipesbyclare.com/assets/images/1737381893194-8lkj9vk9.webp">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://img-cdn.publive.online/fit-in/1200x675/filters:format(webp)/sanjeev-kapoor/media/post_banners/4c72286de27cdbe88efaa29a88228bba4bd29e521ab731c231eafdcc151e25c8.jpg" alt="Paneer Momos" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Paneer Momos</h3>
+                <p class="menu-item-price">₹85</p>
+                <button class="menu-add-to-cart-btn" data-id="1003" data-name="Paneer Momos" data-price="85" data-image="https://img-cdn.publive.online/fit-in/1200x675/filters:format(webp)/sanjeev-kapoor/media/post_banners/4c72286de27cdbe88efaa29a88228bba4bd29e521ab731c231eafdcc151e25c8.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_mCYybqalZiV1k0_jKljQjJUDts8z4tF51A&s" alt="Chicken Momos" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Chicken Momos</h3>
+                <p class="menu-item-price">₹85</p>
+                <button class="menu-add-to-cart-btn" data-id="1004" data-name="Chicken Momos" data-price="85" data-image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_mCYybqalZiV1k0_jKljQjJUDts8z4tF51A&s">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+        
+        <div class="menu-item-card">
+            <img src="https://sankrantigroup.com/wp-content/uploads/2025/03/szechuan-chicken-1-7.jpg" alt="Chicken Schezwan Momos" class="menu-item-image">
+            <div class="menu-item-details">
+                <h3 class="menu-item-name">Chicken Schezwan Momos</h3>
+                <p class="menu-item-price">₹85</p>
+                <button class="menu-add-to-cart-btn" data-id="1005" data-name="Chicken Schezwan Momos" data-price="85" data-image="https://sankrantigroup.com/wp-content/uploads/2025/03/szechuan-chicken-1-7.jpg">
+                    Add to Cart
+                </button>
+            </div>
+        </div>                   
+    </div>
+</div>
+</div> <!-- Close .container -->
+</section> <!-- Close .menu-container -->            
+  <!-- Footer -->
+<footer id="contact">
+    <div class="container">
+        <div class="footer-container">
+            <!-- About Column -->
+            <div class="footer-about">
+                <div class="footer-logo">
+                   
+                    <span>Lakshmi Bakes</span>
+                </div>
+                <p>Bringing freshly baked happiness to your doorstep since 2008. Our commitment to quality and taste has made us a beloved neighborhood bakery.</p>
+            </div>
+            
+            <!-- Quick Links Column -->
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <!-- Contact Column -->
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Varadharaja Puram Main Rd, G.V. Residency, Uppilipalayam, Coimbatore, Tamil Nadu 641015</p>
+                <p><i class="fas fa-phone-alt"></i> +91 80726 84825</p>
+                <p><i class="fas fa-envelope"></i> info@lakshmibakes.com</p>
+                <p><i class="fas fa-clock"></i> Open Daily: 7:00 AM - 9:00 PM</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2026 Lakshmi Bakes. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        // Shopping Cart Logic
+        let cart = [];
+        const cartCount = document.querySelector('.cart-count');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalElement = document.getElementById('cart-total-price');
+        const cartTotalSection = document.querySelector('.cart-total');
+        const cartActions = document.querySelector('.cart-actions');
+        const emptyCartElement = document.querySelector('.empty-cart');
+        
+        // Cart UI Elements
+        const cartToggle = document.getElementById('cart-toggle');
+        const cartPopup = document.getElementById('cart-popup');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const closeCart = document.getElementById('close-cart');
+        const continueShopping = document.getElementById('continue-shopping');
+        
+        // Mobile Menu
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('nav ul');
+        
+        // Initialize cart from localStorage
+        function initCart() {
+            const savedCart = localStorage.getItem('lakshmiBakesCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+                updateCartUI();
+            }
+        }
+        
+        // Save cart to localStorage
+        function saveCart() {
+            localStorage.setItem('lakshmiBakesCart', JSON.stringify(cart));
+        }
+        
+        // Update cart count
+        function updateCartCount() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            // Show/hide cart count badge
+            if (totalItems > 0) {
+                cartCount.style.display = 'flex';
+            } else {
+                cartCount.style.display = 'none';
+            }
+        }
+        
+        // Add item to cart
+        function addToCart(id, name, price, image) {
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: parseInt(price),
+                    image: image,
+                    quantity: 1
+                });
+            }
+            
+            updateCartUI();
+            saveCart();
+        }
+        
+        // Remove item from cart
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+            saveCart();
+        }
+        
+        // Update item quantity
+        function updateQuantity(id, newQuantity) {
+            if (newQuantity < 1) {
+                removeFromCart(id);
+                return;
+            }
+            
+            const item = cart.find(item => item.id === id);
+            if (item) {
+                item.quantity = newQuantity;
+                updateCartUI();
+                saveCart();
+            }
+        }
+        
+        // Calculate cart total
+        function calculateTotal() {
+            return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+        }
+        
+        // Update cart UI
+        function updateCartUI() {
+            updateCartCount();
+            
+            // Clear cart items container
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                // Show empty cart message
+                cartItemsContainer.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Your cart is empty</p>
+                        <p>Add some delicious food!</p>
+                    </div>
+                `;
+                cartTotalSection.style.display = 'none';
+                cartActions.style.display = 'none';
+            } else {
+                // Hide empty cart message
+                emptyCartElement.style.display = 'none';
+                
+                // Show cart items
+                cart.forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'cart-item';
+                    itemElement.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">₹${item.price * item.quantity}</div>
+                            <div class="cart-item-quantity">
+                                <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+                                <span class="quantity">${item.quantity}</span>
+                                <button class="quantity-btn increase" data-id="${item.id}">+</button>
+                                <button class="remove-item" data-id="${item.id}">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(itemElement);
+                });
+                
+                // Update total
+                const total = calculateTotal();
+                cartTotalElement.textContent = `₹${total}`;
+                
+                // Show total and actions
+                cartTotalSection.style.display = 'flex';
+                cartActions.style.display = 'flex';
+            }
+            
+            // Add event listeners to quantity buttons and remove buttons
+            document.querySelectorAll('.decrease').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const id = e.target.getAttribute('data-id');
+                    const item = cart.find(item => item.id === id);
+                    if (item) {
+                        updateQuantity(id, item.quantity - 1);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.increase').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const id = e.target.getAttribute('data-id');
+                    const item = cart.find(item => item.id === id);
+                    if (item) {
+                        updateQuantity(id, item.quantity + 1);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const id = e.target.closest('.remove-item').getAttribute('data-id');
+                    removeFromCart(id);
+                });
+            });
+        }
+        
+        // Open cart popup
+        function openCart() {
+            cartPopup.classList.add('active');
+            cartOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Close cart popup
+        function closeCartPopup() {
+            cartPopup.classList.remove('active');
+            cartOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Event Listeners
+        cartToggle.addEventListener('click', openCart);
+        closeCart.addEventListener('click', closeCartPopup);
+        cartOverlay.addEventListener('click', closeCartPopup);
+        continueShopping.addEventListener('click', closeCartPopup);
+        
+        // Add to cart buttons
+        document.querySelectorAll('.menu-add-to-cart-btn').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const id = e.target.getAttribute('data-id');
+                const name = e.target.getAttribute('data-name');
+                const price = e.target.getAttribute('data-price');
+                const image = e.target.getAttribute('data-image');
+                
+                addToCart(id, name, price, image);
+                
+                // Add visual feedback
+                const originalText = e.target.textContent;
+                e.target.textContent = 'Added!';
+                e.target.style.backgroundColor = 'var(--secondary-color)';
+                
+                setTimeout(() => {
+                    e.target.textContent = originalText;
+                    e.target.style.backgroundColor = '';
+                }, 1000);
+            });
+        });
+        
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+        
+        // Initialize cart on page load
+        document.addEventListener('DOMContentLoaded', initCart);
+    </script>
+</body>
+</html>
